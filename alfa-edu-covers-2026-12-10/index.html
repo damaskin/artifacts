@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ревью пайплайна графики курсов — Альфа-Образование</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --ink: #111827;
+      --ink-2: #4b5563;
+      --ink-3: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --accent: #ef3124;
+      --ok-bg: #ecfdf5;
+      --ok-fg: #065f46;
+      --ok-bd: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-fg: #92400e;
+      --warn-bd: #fde68a;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.04);
+      --max-w: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+      color: #1f2937;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex: none;
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .nav a:hover {
+      background: #eef0f4;
+      color: var(--ink);
+    }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border-color: var(--ok-bd);
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      border-color: var(--warn-bd);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 20px;
+      color: var(--ink-2);
+      font-size: 15.5px;
+      max-width: 82ch;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .kpi-lbl {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .note {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .note-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 72px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-desc {
+      margin: 0 0 18px;
+      color: var(--ink-2);
+      font-size: 14.5px;
+    }
+
+    .sheet-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .sheet-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+
+    .sheet-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .sheet-sub {
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .zoomable {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    .zoomable:hover {
+      opacity: 0.96;
+    }
+
+    .courses-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .course-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      background: var(--surface-soft);
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .course-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .course-school {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      display: inline-block;
+    }
+
+    .course-details {
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-bottom: 14px;
+    }
+
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .formats-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fmt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .fmt-img-wrap {
+      background: #eef0f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .fmt-cap {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .fmt-cap strong {
+      color: var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin: 12px 0 4px;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-soft);
+    }
+
+    td { color: var(--ink-2); }
+
+    ul, ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--ink-2);
+      font-size: 14.5px;
+    }
+
+    li { margin-bottom: 8px; }
+    li strong { color: var(--ink); }
+
+    /* Lightbox */
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lb.open { display: flex; }
+
+    .lb-inner {
+      position: relative;
+      max-width: 94vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lb-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: #f3f4f6;
+      font-size: 13.5px;
+      width: 100%;
+      max-width: 92vw;
+    }
+
+    .lb-actions {
+      display: flex;
+      gap: 8px;
+      flex: none;
+    }
+
+    .lb-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .formats-grid,
+      .formats-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 16px 12px 48px; }
+      .hero, section.card { padding: 18px 14px; }
+      .course-box { padding: 14px; }
+      .formats-grid,
+      .formats-grid.cols-3 { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Альфа-Образование · Пайплайн графики курсов</span>
+      </div>
+      <nav class="nav" aria-label="Разделы отчёта">
+        <a href="#summary">Резюме</a>
+        <a href="#layouts">Витрина</a>
+        <a href="#courses">6 курсов</a>
+        <a href="#library">3D-библиотека</a>
+        <a href="#integration">Интеграция</a>
+        <a href="#decisions">Вопросы команде</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="summary" class="hero">
+      <div class="hero-meta">
+        <span class="pill pill-ok">Все проверки: 22 / 22 OK</span>
+        <span class="pill">Источник: course-graphics.zip</span>
+        <span class="pill">10.12.2026</span>
+      </div>
+      <h1>Ревью пайплайна графики курсов</h1>
+      <p class="lead">
+        По документации <code>Пайплайн графики курсов.md</code> и архиву <code>course-graphics.zip</code> выполнен полный
+        прогон сборки <code>build_examples.py</code> на Python 3.12 и Chromium. Сгенерированы все 22 обложки для
+        6 курсов из <code>data/stand_courses.json</code> во всех форматах витрины — нажмите на любую картинку, чтобы открыть её в полном размере.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val">22</div>
+          <div class="kpi-lbl">сгенерированных обложек</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">6</div>
+          <div class="kpi-lbl">курсов-примеров (из 235 в фиде)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">4 формата</div>
+          <div class="kpi-lbl">vw · h · hv · vn</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">4 / 16</div>
+          <div class="kpi-lbl">направлений с 3D-ассетами</div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Условие среды при рендере:</strong> сборка выполнялась на Windows 11 с системным Chrome
+        (<code>EDU_COVERS_CHROME</code>) и <code>PYTHONUTF8=1</code>. Поскольку шрифты <code>SF Pro</code> и
+        <code>Inter</code> в системе отсутствуют, текст плашек отрендерился системным fallback-шрифтом
+        (<code>Arial</code>). На macOS или Linux с установленным <code>Inter</code> типографика плашек будет чуть плотнее и аккуратнее.
+      </div>
+    </section>
+
+    <section id="layouts" class="card">
+      <h2>2. Витринные раскладки (проверка глазами по правилам документации)</h2>
+      <p class="sec-desc">
+        Сводные листы по каждому месту витрины: позволяют оценить чередование приёмов, разнообразие рамок и баланс элементов рядом друг с другом.
+      </p>
+
+      <div class="sheet-grid">
+        <article class="sheet-card">
+          <div class="sheet-head">
+            <span class="sheet-title">Баннеры главной (vw · 1080×1350)</span>
+            <span class="sheet-sub">4 приёма без повторов: sphere → card → tilt → frame; графика в верхних ~53%</span>
+          </div>
+          <img class="zoomable" src="covers/sheet_banners_vw.webp" alt="Баннеры главной vw" data-caption="Баннеры главной (vw · 1080×1350) — 4 приёма compose_v8" />
+        </article>
+
+        <article class="sheet-card">
+          <div class="sheet-head">
+            <span class="sheet-title">Полки и «Выбор редакции» (h · 1080×675)</span>
+            <span class="sheet-sub">Светлый фон направления: facet · leaf · tilt · AI-персонаж · sphere · 3D-иконографика</span>
+          </div>
+          <img class="zoomable" src="covers/sheet_shelf_h.webp" alt="Полки и Выбор редакции h" data-caption="Полки и «Выбор редакции» (h · 1080×675) — светлый фон направления" />
+        </article>
+
+        <article class="sheet-card">
+          <div class="sheet-head">
+            <span class="sheet-title">Обложки страницы курса (hv · 1080×675)</span>
+            <span class="sheet-sub">Сочный градиент направления (vivid)</span>
+          </div>
+          <img class="zoomable" src="covers/sheet_course_hv.webp" alt="Обложки страницы курса hv" data-caption="Обложки страницы курса (hv · 1080×675) — сочный фон направления" />
+        </article>
+
+        <article class="sheet-card">
+          <div class="sheet-head">
+            <span class="sheet-title">Миниатюры и веер подборок (vn · 480×600)</span>
+            <span class="sheet-sub">Без текстовых плашек и цифр — герой/рамка и предмет или иконки школы</span>
+          </div>
+          <img class="zoomable" src="covers/sheet_thumbs_vn.webp" alt="Миниатюры vn" data-caption="Миниатюры и веер подборок (vn · 480×600)" />
+        </article>
+      </div>
+    </section>
+
+    <section id="courses" class="card">
+      <h2>3. Все 6 курсов подробно</h2>
+      <p class="sec-desc">
+        Для каждого курса указаны параметры из <code>stand_courses.json</code>, применённые шаблоны и метрики из
+        <code>report.json</code>. Нажмите любую карточку для просмотра в полном разрешении.
+      </p>
+
+      <div class="courses-list">
+        <!-- 1e5b1b28 -->
+        <article class="course-box">
+          <div class="course-top">
+            <div>
+              <h3 class="course-title">3.1. <code>1e5b1b28</code> — «Интернет-маркетолог»</h3>
+              <div class="course-school">Яндекс Практикум · место в фиде: <code>hero</code></div>
+            </div>
+            <div class="badges">
+              <span class="pill">
+                <span class="swatch" style="background:#FFE2D3"></span>
+                <span class="swatch" style="background:#FF5A36"></span>
+                marketing
+              </span>
+              <span class="pill pill-ok">vw / h / hv / vn: OK</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <div><strong>Сборка:</strong> <code>vw</code> — <code>r8_build.py</code> (<code>sphere</code>, рупор <code>marketing_1.png</code>, плашки <code>heart: "2 431"</code>, <code>like: "15 007"</code>); <code>h/hv/vn</code> — <code>r19_build.py</code> (<code>facet</code>, <code>accent2="#FF4FA3"</code>, «Рост заявок», <code>like: "15 007"</code>, <code>+36%</code>).</div>
+            <div><strong>Метрики:</strong> <code>vw</code> (face 50.4 px, upscale 0.44) · <code>h/hv</code> (upscale 0.51, cut_hidden=true) · <code>vn</code> (upscale 0.39, cut_hidden=true).</div>
+            <div class="note note-warn"><strong>Замечание ревью:</strong> на баннере <code>1e5b1b28_vw</code> в <code>r8_build.py</code> осталась плашка с иконкой <code>heart</code>, хотя документация запрещает сердце на плашках (<em>«сердце на плашках не используется»</em>).</div>
+          </div>
+          <div class="formats-grid">
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/1e5b1b28_vw.webp" alt="1e5b1b28_vw" data-caption="1e5b1b28 · Интернет-маркетолог · vw (1080×1350, sphere)" /></div>
+              <div class="fmt-cap"><strong>vw · sphere</strong><span>1080×1350</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/1e5b1b28_h.webp" alt="1e5b1b28_h" data-caption="1e5b1b28 · Интернет-маркетолог · h (1080×675, facet light)" /></div>
+              <div class="fmt-cap"><strong>h · facet</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/1e5b1b28_hv.webp" alt="1e5b1b28_hv" data-caption="1e5b1b28 · Интернет-маркетолог · hv (1080×675, facet vivid)" /></div>
+              <div class="fmt-cap"><strong>hv · facet</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/1e5b1b28_vn.webp" alt="1e5b1b28_vn" data-caption="1e5b1b28 · Интернет-маркетолог · vn (480×600)" /></div>
+              <div class="fmt-cap"><strong>vn · facet</strong><span>480×600</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- b63a52d2 -->
+        <article class="course-box">
+          <div class="course-top">
+            <div>
+              <h3 class="course-title">3.2. <code>b63a52d2</code> — «Python-разработчик: стажировка + ИИ»</h3>
+              <div class="course-school">Eduson Академия · место в фиде: <code>hero</code></div>
+            </div>
+            <div class="badges">
+              <span class="pill">
+                <span class="swatch" style="background:#DDE4FF"></span>
+                <span class="swatch" style="background:#6B3BEA"></span>
+                code
+              </span>
+              <span class="pill pill-ok">vw / h / hv / vn: OK</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <div><strong>Сборка:</strong> <code>vw</code> — <code>r8_build.py</code> (<code>card</code>, фото лендинга <code>eduson_hero.png</code>, плашка <code>code</code> + чип «Тесты пройдены»); <code>h/hv/vn</code> — <code>r20_build.py</code> (<code>shape="card"</code>, <code>leaf=True</code>).</div>
+            <div><strong>Метрики:</strong> <code>vw</code> (face 88.9 px, upscale 0.42) · <code>h/hv</code> (face 87.5 px, upscale 0.42) · <code>vn</code> (face 59.8 px, upscale 0.29).</div>
+          </div>
+          <div class="formats-grid">
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/b63a52d2_vw.webp" alt="b63a52d2_vw" data-caption="b63a52d2 · Python-разработчик · vw (1080×1350, card)" /></div>
+              <div class="fmt-cap"><strong>vw · card</strong><span>1080×1350</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/b63a52d2_h.webp" alt="b63a52d2_h" data-caption="b63a52d2 · Python-разработчик · h (1080×675, leaf light)" /></div>
+              <div class="fmt-cap"><strong>h · leaf</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/b63a52d2_hv.webp" alt="b63a52d2_hv" data-caption="b63a52d2 · Python-разработчик · hv (1080×675, leaf vivid)" /></div>
+              <div class="fmt-cap"><strong>hv · leaf</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/b63a52d2_vn.webp" alt="b63a52d2_vn" data-caption="b63a52d2 · Python-разработчик · vn (480×600)" /></div>
+              <div class="fmt-cap"><strong>vn · leaf</strong><span>480×600</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6a6a0745 -->
+        <article class="course-box">
+          <div class="course-top">
+            <div>
+              <h3 class="course-title">3.3. <code>6a6a0745</code> — «Аналитик данных»</h3>
+              <div class="course-school">Яндекс Практикум · места в фиде: <code>hero</code>, <code>picks</code>, <code>tile:editors-picks</code></div>
+            </div>
+            <div class="badges">
+              <span class="pill">
+                <span class="swatch" style="background:#D4EBFA"></span>
+                <span class="swatch" style="background:#2B59FF"></span>
+                data
+              </span>
+              <span class="pill pill-ok">vw / h / hv / vn: OK</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <div><strong>Сборка:</strong> <code>vw</code> — <code>r8_build.py</code> (<code>tilt</code>, 3D-диаграмма <code>data_2.png</code>, «Выручка», <code>+24%</code>); <code>h/hv/vn</code> — <code>r20_build.py</code> (<code>shape="tilt"</code>, диаграмма на ладони).</div>
+            <div><strong>Метрики:</strong> <code>vw</code> (face 63.0 px, upscale 0.28, cuts=1) · <code>h/hv</code> (face 70.9 px, upscale 0.32) · <code>vn</code> (face 63.8 px, upscale 0.28).</div>
+          </div>
+          <div class="formats-grid">
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/6a6a0745_vw.webp" alt="6a6a0745_vw" data-caption="6a6a0745 · Аналитик данных · vw (1080×1350, tilt)" /></div>
+              <div class="fmt-cap"><strong>vw · tilt</strong><span>1080×1350</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/6a6a0745_h.webp" alt="6a6a0745_h" data-caption="6a6a0745 · Аналитик данных · h (1080×675, tilt light)" /></div>
+              <div class="fmt-cap"><strong>h · tilt</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/6a6a0745_hv.webp" alt="6a6a0745_hv" data-caption="6a6a0745 · Аналитик данных · hv (1080×675, tilt vivid)" /></div>
+              <div class="fmt-cap"><strong>hv · tilt</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/6a6a0745_vn.webp" alt="6a6a0745_vn" data-caption="6a6a0745 · Аналитик данных · vn (480×600)" /></div>
+              <div class="fmt-cap"><strong>vn · tilt</strong><span>480×600</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ede05f39 -->
+        <article class="course-box">
+          <div class="course-top">
+            <div>
+              <h3 class="course-title">3.4. <code>ede05f39</code> — «Продвинутая программа промпт-инжиниринга»</h3>
+              <div class="course-school">Zerocoder · места в фиде: <code>hero</code>, <code>shelf:ai-for-work</code></div>
+            </div>
+            <div class="badges">
+              <span class="pill">
+                <span class="swatch" style="background:#F8E0EC"></span>
+                <span class="swatch" style="background:#4B1FC9"></span>
+                ai
+              </span>
+              <span class="pill pill-ok">vw / h / hv / vn: OK</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <div><strong>Сборка:</strong> <code>vw</code> — <code>r8_build.py</code> (<code>frame</code>, пара студентов <code>ede05f39_couple.png</code>, голова робота <code>ai_1.png</code>, чат «Составь контент-план» + «ИИ»); <code>h/hv/vn</code> — <code>r12_build.py</code> (<code>kind="character"</code>, AI-персонаж без рамки + chrome-иконки робота и сети).</div>
+            <div><strong>Метрики:</strong> <code>vw</code> (face 48.4 px, upscale 0.72) · <code>h/hv</code> (empty 0.16, upscale 0.83) · <code>vn</code> (empty 0.05, upscale 0.74).</div>
+            <div class="note note-warn"><strong>Замечание ревью:</strong> на <code>ede05f39_h</code> и <code>ede05f39_hv</code> левая иконка робота слегка отстоит от наушников персонажа, не касаясь силуэта.</div>
+          </div>
+          <div class="formats-grid">
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/ede05f39_vw.webp" alt="ede05f39_vw" data-caption="ede05f39 · Промпт-инжиниринг · vw (1080×1350, frame)" /></div>
+              <div class="fmt-cap"><strong>vw · frame</strong><span>1080×1350</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/ede05f39_h.webp" alt="ede05f39_h" data-caption="ede05f39 · Промпт-инжиниринг · h (1080×675, AI-персонаж light)" /></div>
+              <div class="fmt-cap"><strong>h · AI-персонаж</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/ede05f39_hv.webp" alt="ede05f39_hv" data-caption="ede05f39 · Промпт-инжиниринг · hv (1080×675, AI-персонаж vivid)" /></div>
+              <div class="fmt-cap"><strong>hv · AI-персонаж</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/ede05f39_vn.webp" alt="ede05f39_vn" data-caption="ede05f39 · Промпт-инжиниринг · vn (480×600)" /></div>
+              <div class="fmt-cap"><strong>vn · AI-персонаж</strong><span>480×600</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8a33d074 -->
+        <article class="course-box">
+          <div class="course-top">
+            <div>
+              <h3 class="course-title">3.5. <code>8a33d074</code> — «Специалист по Data Science»</h3>
+              <div class="course-school">Яндекс Практикум · места в фиде: <code>picks</code>, <code>tile:editors-picks</code> (без <code>vw</code>-баннера)</div>
+            </div>
+            <div class="badges">
+              <span class="pill">
+                <span class="swatch" style="background:#D4EBFA"></span>
+                <span class="swatch" style="background:#2B59FF"></span>
+                data
+              </span>
+              <span class="pill pill-ok">h / hv / vn: OK</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <div><strong>Сборка:</strong> <code>r19_build.py</code> (<code>sphere</code>, стопка баз данных <code>data_db_1.png</code>, кольцо «Точность модели 94%» и <code>+18%</code>).</div>
+            <div><strong>Метрики:</strong> <code>h/hv</code> (upscale 0.53, cut_hidden=true, shape="sphere") · <code>vn</code> (upscale 0.42, cut_hidden=true).</div>
+            <div class="note note-warn"><strong>Замечание ревью:</strong> на вырезке <code>8a33d074_hero.png</code> под правой стороной подбородка остался крошечный тёмный артефакт маски (1–2 px).</div>
+          </div>
+          <div class="formats-grid cols-3">
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/8a33d074_h.webp" alt="8a33d074_h" data-caption="8a33d074 · Data Science · h (1080×675, sphere light)" /></div>
+              <div class="fmt-cap"><strong>h · sphere</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/8a33d074_hv.webp" alt="8a33d074_hv" data-caption="8a33d074 · Data Science · hv (1080×675, sphere vivid)" /></div>
+              <div class="fmt-cap"><strong>hv · sphere</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/8a33d074_vn.webp" alt="8a33d074_vn" data-caption="8a33d074 · Data Science · vn (480×600)" /></div>
+              <div class="fmt-cap"><strong>vn · sphere</strong><span>480×600</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- de8de1e7 -->
+        <article class="course-box">
+          <div class="course-top">
+            <div>
+              <h3 class="course-title">3.6. <code>de8de1e7</code> — «Профессия «Вайб-кодер»»</h3>
+              <div class="course-school">Zerocoder · места в фиде: <code>picks</code>, <code>tile:editors-picks</code> (без <code>vw</code>-баннера)</div>
+            </div>
+            <div class="badges">
+              <span class="pill">
+                <span class="swatch" style="background:#DDE4FF"></span>
+                <span class="swatch" style="background:#6B3BEA"></span>
+                code
+              </span>
+              <span class="pill pill-ok">h / hv / vn: OK</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <div><strong>Сборка:</strong> <code>r12_build.py</code> (<code>kind="icons"</code>, без рамки, 4 chrome-иконки Zerocoder плотной группой: ракета, ноутбук, API, шестерня).</div>
+            <div><strong>Метрики:</strong> <code>h/hv</code> (empty 0.14, upscale 0.53) · <code>vn</code> (empty 0.14, upscale 0.30).</div>
+          </div>
+          <div class="formats-grid cols-3">
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/de8de1e7_h.webp" alt="de8de1e7_h" data-caption="de8de1e7 · Профессия «Вайб-кодер» · h (1080×675, 3D-иконографика light)" /></div>
+              <div class="fmt-cap"><strong>h · иконографика</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/de8de1e7_hv.webp" alt="de8de1e7_hv" data-caption="de8de1e7 · Профессия «Вайб-кодер» · hv (1080×675, 3D-иконографика vivid)" /></div>
+              <div class="fmt-cap"><strong>hv · иконографика</strong><span>1080×675</span></div>
+            </div>
+            <div class="fmt-card">
+              <div class="fmt-img-wrap"><img class="zoomable" src="covers/de8de1e7_vn.webp" alt="de8de1e7_vn" data-caption="de8de1e7 · Профессия «Вайб-кодер» · vn (480×600)" /></div>
+              <div class="fmt-cap"><strong>vn · иконографика</strong><span>480×600</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="library" class="card">
+      <h2>4. Библиотека 3D-предметов (<code>library/</code>)</h2>
+      <p class="sec-desc">
+        Единый стиль объектов в <code>library/objects.json</code>: белое, графит, серебро и один цветовой акцент, без текста, на прозрачном фоне (FLUX.1-schnell + <code>rembg</code>).
+      </p>
+
+      <div class="sheet-card">
+        <img class="zoomable" src="covers/sheet_library_3d.webp" alt="Библиотека 3D-предметов" data-caption="Библиотека 3D-предметов (library/objects.json) — 9 объектов для 4 тем" />
+      </div>
+
+      <h3>Покрытие направлений из <code>data/dir_colors.json</code></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Статус</th>
+            <th>Направления (<code>dir_colors.json</code>)</th>
+            <th>Что есть в <code>library/objects.json</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill pill-ok">Покрыто (4)</span></td>
+            <td><code>marketing</code>, <code>data</code>, <code>code</code>, <code>ai</code></td>
+            <td><code>marketing</code> (2 рупора), <code>data</code> (2 диаграммы + 1 стопка БД), <code>code</code> (2 ноутбука), <code>ai</code> (2 головы робота) — всего 9 файлов</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-warn">Не покрыто (12)</span></td>
+            <td><code>design</code>, <code>finance</code>, <code>pm</code>, <code>psychology</code>, <code>hr</code>, <code>sales</code>, <code>construction</code>, <code>logistics</code>, <code>production</code>, <code>law</code>, <code>office</code>, <code>mp</code></td>
+            <td><strong>0 предметов</strong> — для масштабирования Уровня 1 на эти направления 3D-ассеты нужно догенерировать</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="integration" class="card">
+      <h2>5. Анализ пайплайна и интеграции с <code>insapp-front-education</code></h2>
+      <p class="sec-desc">
+        Сверка архива <code>course-graphics.zip</code> с текущим кодом витрины <code>insapp-front-education</code>.
+      </p>
+
+      <h3>Архитектура архива</h3>
+      <ul>
+        <li><strong>Сбор исходников:</strong> <code>collect.py</code> (Playwright, обход лендингов <code>data/stand_courses.json</code> и главных страниц школ <code>SCHOOL_HOME</code>).</li>
+        <li><strong>Подготовка героев:</strong> <code>heroes.py</code>, <code>hero.py</code> (детекция лиц OpenCV YuNet, чистка кромки, контроль срезанных краёв, задел под <code>rembg</code> и <code>realesrgan-ncnn-vulkan</code>).</li>
+        <li><strong>Генерация 3D-предметов:</strong> <code>objects_flux.py</code> (через <code>mflux</code> на Apple Silicon).</li>
+        <li><strong>Компоновка и автопроверки:</strong> <code>compose_v8.py</code> + <code>r8_build.py</code> (баннеры <code>vw</code>); <code>compose_v15.py</code> + <code>r19_build.py</code> (<code>facet</code>, <code>sphere</code>); <code>compose_v10.py</code> + <code>r20_build.py</code> (<code>tilt</code>, <code>leaf</code>); <code>compose_v11.py</code> + <code>r12_build.py</code> (безрамочные <code>character</code> и <code>icons</code>); <code>compose_v5/v7/v12.py</code> (плашки, <code>LAYOUT_JS</code>, проверки <code>check</code>).</li>
+        <li><strong>Экспорт и аудит:</strong> <code>export_front.py</code> (WebP в <code>public/covers/&lt;id&gt;/*.webp</code> + <code>pipeline-covers.ts</code>) и <code>audit/shots.py</code>.</li>
+      </ul>
+
+      <h3>Разрывы с текущим кодом витрины</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Область</th>
+            <th>Сейчас в <code>insapp-front-education</code></th>
+            <th>По документации пайплайна</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Модель обложки</strong><br /><code>education.types.ts</code></td>
+            <td><code>CourseCover</code> хранит один <code>src: string | null</code>, <code>type: 'p' | 'f' | 'o' | 'c' | null</code>, <code>side</code>, <code>light</code>, <code>vivid</code>. Поля <code>formats</code> нет.</td>
+            <td><code>cover.formats = { vw, vn, h, hv }</code> с fallback на <code>cover.src</code>, пока нужного формата нет.</td>
+          </tr>
+          <tr>
+            <td><strong>Маппер API</strong><br /><code>insapp-mapper.ts</code></td>
+            <td><code>cover(dto, directionSlug)</code> маппит только одиночный <code>dto.cover.src</code>.</td>
+            <td>Маппинг 4 форматов из API или временная подстановка локальных <code>/covers/&lt;id&gt;/&lt;fmt&gt;.webp</code> из <code>PIPELINE_COVERS</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Компонент медиа</strong><br /><code>course-media.ts</code></td>
+            <td>При <code>cover.type === null</code> запускает браузерный пиксельный анализ <code>cover-fit.ts</code> (<code>stage</code>/<code>frame</code>, CORS-запрос, вычисление <code>box</code> и <code>matte</code>).</td>
+            <td>Выбор формата по <code>MediaVariant</code> (<code>promo</code>, <code>deck</code> → <code>vw</code>; <code>poster</code>, <code>thumb</code> → <code>vn</code>; <code>pick</code> → <code>h</code>; <code>gallery</code> → <code>hv</code>) и вывод готовой картинки через <code>object-fit: cover</code>. Логотип школы и сердце остаются поверх в safe-зонах.</td>
+          </tr>
+          <tr>
+            <td><strong>Статика / Бэк</strong><br /><code>export_front.py</code></td>
+            <td>Папки <code>public/covers</code> и файла <code>pipeline-covers.ts</code> в репозитории нет.</td>
+            <td><code>export_front.py</code> пересоздаёт <code>public/covers/</code> целиком — для продакшена целевой путь в <code>README.md</code> — отдача через <code>Images/Courses/{id}/Cover/{kind}?size=</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Ограничения и риски, выявленные при аудите</h3>
+      <ul>
+        <li><strong>Ручная курация Уровня 1:</strong> тип картинки, рамка, вырезанный герой, 3D-предмет и плашки задаются вручную в Python-словарях. В <code>stand_courses.json</code> 235 курсов, из них <strong>15</strong> в <code>hero</code> и <strong>10</strong> в <code>picks</code> — при масштабировании потребуется оператор или автоматизация подбора.</li>
+        <li><strong>Уровень 2 описан только правилами:</strong> в архиве нет сборщика для Уровня 2 (умный кроп по лицам, дорисовывание до 25%, подложка направления, Real-ESRGAN). Сейчас эту задачу на фронте частично закрывает <code>cover-fit.ts</code>.</li>
+        <li><strong>Платформенные зависимости:</strong> <code>objects_flux.py</code> использует <code>mflux</code> (только Apple Silicon); на Windows для кириллицы в отчётах нужен <code>PYTHONUTF8=1</code>; для идентичной типографики плашек на Linux/Windows нужно ставить шрифт <code>Inter</code>.</li>
+        <li><strong>Контент плашек:</strong> тестовые цифры (<code>15 007</code>, <code>+36%</code>, <code>94%</code>, <code>+24%</code>, <code>+18%</code>) сейчас заданы вручную — с продуктом и юристами нужно согласовать допустимость таких метрик на обложках.</li>
+      </ul>
+    </section>
+
+    <section id="decisions" class="card">
+      <h2>6. Вопросы для решения команды</h2>
+      <p class="sec-desc">Что нужно согласовать, чтобы двигаться к внедрению:</p>
+      <ol>
+        <li><strong>Визуальное одобрение:</strong> подходит ли общий стиль композиций (4 приёма баннера <code>vw</code>, 4 рамки + 2 безрамочных стиля для <code>h/hv</code>, упрощённые миниатюры <code>vn</code>) и контраст на светлом и сочном фоне?</li>
+        <li><strong>Данные и иконки на плашках:</strong> можно ли показывать декоративные метрики на плашках или они должны опираться только на реальные поля курса/школы? Нужно ли убрать иконку <code>heart</code> у <code>1e5b1b28_vw</code> в <code>r8_build.py</code>?</li>
+        <li><strong>Схема выкладки (фронт ↔ бэк):</strong> стартуем сначала с временной статики <code>public/covers</code> + <code>pipeline-covers.ts</code> или сразу делаем эндпоинт <code>Images/Courses/{id}/Cover/{kind}</code> и <code>cover.formats</code> в API?</li>
+        <li><strong>Охват первой очереди и Уровень 2:</strong> делаем ли Уровень 1 для 15 <code>hero</code> + 10 <code>picks</code> (или для всех полок главной), и оставляем ли текущий <code>cover-fit.ts</code> для Уровня 2 до появления серверного обработчика?</li>
+        <li><strong>3D-библиотека:</strong> кто и на каком окружении догенерирует 3D-предметы для оставшихся 12 направлений (<code>design</code>, <code>finance</code>, <code>pm</code>, <code>psychology</code>, <code>hr</code>, <code>mp</code> и др.)?</li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <div class="lb-inner">
+      <img class="lb-img" id="lb-img" alt="" />
+      <div class="lb-bar">
+        <span id="lb-cap"></span>
+        <div class="lb-actions">
+          <button class="lb-btn" id="lb-prev" type="button">← Назад</button>
+          <button class="lb-btn" id="lb-next" type="button">Вперёд →</button>
+          <button class="lb-btn" id="lb-close" type="button">Закрыть (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const items = Array.from(document.querySelectorAll('img.zoomable'));
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const btnPrev = document.getElementById('lb-prev');
+      const btnNext = document.getElementById('lb-next');
+      const btnClose = document.getElementById('lb-close');
+      let idx = -1;
+
+      function show(i) {
+        if (!items.length) return;
+        idx = (i + items.length) % items.length;
+        const el = items[idx];
+        lbImg.src = el.currentSrc || el.src;
+        lbImg.alt = el.alt || '';
+        lbCap.textContent = el.dataset.caption || el.alt || '';
+        lb.classList.add('open');
+      }
+
+      function close() {
+        lb.classList.remove('open');
+        lbImg.removeAttribute('src');
+        idx = -1;
+      }
+
+      items.forEach((el, i) => el.addEventListener('click', () => show(i)));
+      btnPrev.addEventListener('click', (e) => { e.stopPropagation(); show(idx - 1); });
+      btnNext.addEventListener('click', (e) => { e.stopPropagation(); show(idx + 1); });
+      btnClose.addEventListener('click', (e) => { e.stopPropagation(); close(); });
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(idx - 1);
+        if (e.key === 'ArrowRight') show(idx + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
