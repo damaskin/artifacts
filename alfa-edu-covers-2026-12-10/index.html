@@ -484,6 +484,108 @@
       .formats-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    .lib-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 16px;
+    }
+
+    .lib-filter {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .lib-filter:hover {
+      background: #eef0f4;
+      color: var(--ink);
+    }
+
+    .lib-filter.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .lib-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lib-card.hidden { display: none; }
+
+    .lib-stage {
+      aspect-ratio: 4 / 3;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        linear-gradient(45deg, #eceff3 25%, transparent 25%),
+        linear-gradient(-45deg, #eceff3 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eceff3 75%),
+        linear-gradient(-45deg, transparent 75%, #eceff3 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      background-color: #fff;
+    }
+
+    .lib-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .lib-new {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #111827;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .lib-meta {
+      padding: 9px 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lib-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .lib-sub {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
     @media (max-width: 560px) {
       .wrap { padding: 16px 12px 48px; }
       .hero, section.card { padding: 18px 14px; }
@@ -540,8 +642,8 @@
           <div class="kpi-lbl">vw · h · hv · vn</div>
         </div>
         <div class="kpi">
-          <div class="kpi-val">4 / 16</div>
-          <div class="kpi-lbl">направлений с 3D-ассетами</div>
+          <div class="kpi-val">24 · 12/16</div>
+          <div class="kpi-lbl">3D-предметов (+15 новых) и направлений</div>
         </div>
       </div>
 
@@ -840,13 +942,72 @@
     </section>
 
     <section id="library" class="card">
-      <h2>4. Библиотека 3D-предметов (<code>library/</code>)</h2>
+      <h2>4. Библиотека 3D-предметов (<code>library/</code>) — 24 объекта · 12 направлений</h2>
       <p class="sec-desc">
-        Единый стиль объектов в <code>library/objects.json</code>: белое, графит, серебро и один цветовой акцент, без текста, на прозрачном фоне (FLUX.1-schnell + <code>rembg</code>).
+        Единый стиль объектов в <code>library/objects.json</code>: белое, графит, серебро и один цветовой акцент
+        (контрастный к фону направления), без текста и теней, прозрачный фон (вырезка BiRefNet). Библиотека
+        расширена в <strong>2.7×</strong> (+15 новых объектов с меткой <code>NEW</code>). Фильтруйте по направлению
+        или нажмите на любой объект для просмотра в полном размере.
       </p>
 
+      <div class="lib-filters" id="lib-filters" role="group" aria-label="Фильтр по направлению">
+        <button class="lib-filter active" data-filter="all" type="button">Все (24)</button>
+        <button class="lib-filter" data-filter="new" type="button">Только новые (15)</button>
+        <button class="lib-filter" data-filter="marketing" type="button">marketing (4)</button>
+        <button class="lib-filter" data-filter="data" type="button">data (3)</button>
+        <button class="lib-filter" data-filter="code" type="button">code (3)</button>
+        <button class="lib-filter" data-filter="ai" type="button">ai (3)</button>
+        <button class="lib-filter" data-filter="mp" type="button">mp (3)</button>
+        <button class="lib-filter" data-filter="psychology" type="button">psychology (2)</button>
+        <button class="lib-filter" data-filter="design" type="button">design (1)</button>
+        <button class="lib-filter" data-filter="pm" type="button">pm (1)</button>
+        <button class="lib-filter" data-filter="hr" type="button">hr (1)</button>
+        <button class="lib-filter" data-filter="sales" type="button">sales (1)</button>
+        <button class="lib-filter" data-filter="construction" type="button">construction (1)</button>
+        <button class="lib-filter" data-filter="logistics" type="button">logistics (1)</button>
+      </div>
+
+      <div class="lib-grid" id="lib-grid">
+        <div class="lib-card" data-topic="marketing" data-new="0"><div class="lib-stage"><img class="zoomable" src="library/objects/marketing/marketing_1.webp" alt="marketing: рупор" data-caption="marketing · рупор (marketing_1.png · 538×464)" /></div><div class="lib-meta"><div class="lib-name">marketing: рупор</div><div class="lib-sub">marketing_1.png · 538×464</div></div></div>
+        <div class="lib-card" data-topic="marketing" data-new="0"><div class="lib-stage"><img class="zoomable" src="library/objects/marketing/marketing_2.webp" alt="marketing: рупор" data-caption="marketing · рупор (marketing_2.png · 532×489)" /></div><div class="lib-meta"><div class="lib-name">marketing: рупор</div><div class="lib-sub">marketing_2.png · 532×489</div></div></div>
+        <div class="lib-card" data-topic="marketing" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/marketing/marketing_target_1.webp" alt="marketing: мишень со стрелой" data-caption="marketing · мишень со стрелой (marketing_target_1.png · 652×700)" /></div><div class="lib-meta"><div class="lib-name">marketing: мишень со стрелой</div><div class="lib-sub">marketing_target_1.png · 652×700</div></div></div>
+        <div class="lib-card" data-topic="marketing" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/marketing/marketing_funnel_1.webp" alt="marketing: воронка продаж" data-caption="marketing · воронка продаж (marketing_funnel_1.png · 476×700)" /></div><div class="lib-meta"><div class="lib-name">marketing: воронка продаж</div><div class="lib-sub">marketing_funnel_1.png · 476×700</div></div></div>
+
+        <div class="lib-card" data-topic="data" data-new="0"><div class="lib-stage"><img class="zoomable" src="library/objects/data/data_2.webp" alt="data: 3D-диаграмма" data-caption="data · 3D-диаграмма (data_2.png · 511×465)" /></div><div class="lib-meta"><div class="lib-name">data: 3D-диаграмма</div><div class="lib-sub">data_2.png · 511×465</div></div></div>
+        <div class="lib-card" data-topic="data" data-new="0"><div class="lib-stage"><img class="zoomable" src="library/objects/data/data_1.webp" alt="data: 3D-диаграмма" data-caption="data · 3D-диаграмма (data_1.png · 675×411)" /></div><div class="lib-meta"><div class="lib-name">data: 3D-диаграмма</div><div class="lib-sub">data_1.png · 675×411</div></div></div>
+        <div class="lib-card" data-topic="data" data-new="0"><div class="lib-stage"><img class="zoomable" src="library/objects/data/data_db_1.webp" alt="data: стопка баз данных" data-caption="data · стопка баз данных (data_db_1.png · 412×488)" /></div><div class="lib-meta"><div class="lib-name">data: стопка баз данных</div><div class="lib-sub">data_db_1.png · 412×488</div></div></div>
+
+        <div class="lib-card" data-topic="code" data-new="0"><div class="lib-stage"><img class="zoomable" src="library/objects/code/code_3.webp" alt="code: ноутбук с кодом" data-caption="code · ноутбук с кодом (code_3.png · 781×678)" /></div><div class="lib-meta"><div class="lib-name">code: ноутбук с кодом</div><div class="lib-sub">code_3.png · 781×678</div></div></div>
+        <div class="lib-card" data-topic="code" data-new="0"><div class="lib-stage"><img class="zoomable" src="library/objects/code/code_4.webp" alt="code: ноутбук с кодом" data-caption="code · ноутбук с кодом (code_4.png · 574×362)" /></div><div class="lib-meta"><div class="lib-name">code: ноутбук с кодом</div><div class="lib-sub">code_4.png · 574×362</div></div></div>
+        <div class="lib-card" data-topic="code" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/code/code_server_1.webp" alt="code: серверная стойка" data-caption="code · серверная стойка (code_server_1.png · 633×654)" /></div><div class="lib-meta"><div class="lib-name">code: серверная стойка</div><div class="lib-sub">code_server_1.png · 633×654</div></div></div>
+
+        <div class="lib-card" data-topic="ai" data-new="0"><div class="lib-stage"><img class="zoomable" src="library/objects/ai/ai_1.webp" alt="ai: голова робота" data-caption="ai · голова робота (ai_1.png · 490×629)" /></div><div class="lib-meta"><div class="lib-name">ai: голова робота</div><div class="lib-sub">ai_1.png · 490×629</div></div></div>
+        <div class="lib-card" data-topic="ai" data-new="0"><div class="lib-stage"><img class="zoomable" src="library/objects/ai/ai_2.webp" alt="ai: голова робота" data-caption="ai · голова робота (ai_2.png · 625×566)" /></div><div class="lib-meta"><div class="lib-name">ai: голова робота</div><div class="lib-sub">ai_2.png · 625×566</div></div></div>
+        <div class="lib-card" data-topic="ai" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/ai/ai_net_1.webp" alt="ai: 3D-нейросеть" data-caption="ai · 3D-нейросеть (ai_net_1.png · 671×700)" /></div><div class="lib-meta"><div class="lib-name">ai: 3D-нейросеть</div><div class="lib-sub">ai_net_1.png · 671×700</div></div></div>
+
+        <div class="lib-card" data-topic="design" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/design/design_bezier_1.webp" alt="design: векторное перо" data-caption="design · векторное перо (design_bezier_1.png · 632×700)" /></div><div class="lib-meta"><div class="lib-name">design: векторное перо</div><div class="lib-sub">design_bezier_1.png · 632×700</div></div></div>
+        <div class="lib-card" data-topic="pm" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/pm/pm_compass_1.webp" alt="pm: компас управления" data-caption="pm · компас управления (pm_compass_1.png · 657×700)" /></div><div class="lib-meta"><div class="lib-name">pm: компас управления</div><div class="lib-sub">pm_compass_1.png · 657×700</div></div></div>
+
+        <div class="lib-card" data-topic="psychology" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/psychology/psychology_mind_1.webp" alt="psychology: силуэт головы и идеи" data-caption="psychology · силуэт головы и идеи (psychology_mind_1.png · 454×700)" /></div><div class="lib-meta"><div class="lib-name">psychology: силуэт головы</div><div class="lib-sub">psychology_mind_1.png · 454×700</div></div></div>
+        <div class="lib-card" data-topic="psychology" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/psychology/psychology_balance_1.webp" alt="psychology: камни баланса" data-caption="psychology · камни баланса (psychology_balance_1.png · 570×700)" /></div><div class="lib-meta"><div class="lib-name">psychology: камни баланса</div><div class="lib-sub">psychology_balance_1.png · 570×700</div></div></div>
+
+        <div class="lib-card" data-topic="hr" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/hr/hr_checklist_1.webp" alt="hr: планшет с чек-листом" data-caption="hr · планшет с чек-листом (hr_checklist_1.png · 497×700)" /></div><div class="lib-meta"><div class="lib-name">hr: планшет с чек-листом</div><div class="lib-sub">hr_checklist_1.png · 497×700</div></div></div>
+
+        <div class="lib-card" data-topic="mp" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/mp/mp_box_1.webp" alt="mp: посылка маркетплейса" data-caption="mp · посылка маркетплейса (mp_box_1.png · 664×700)" /></div><div class="lib-meta"><div class="lib-name">mp: посылка маркетплейса</div><div class="lib-sub">mp_box_1.png · 664×700</div></div></div>
+        <div class="lib-card" data-topic="mp" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/mp/mp_cart_1.webp" alt="mp: корзина покупок" data-caption="mp · корзина покупок (mp_cart_1.png · 671×700)" /></div><div class="lib-meta"><div class="lib-name">mp: корзина покупок</div><div class="lib-sub">mp_cart_1.png · 671×700</div></div></div>
+        <div class="lib-card" data-topic="mp" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/mp/mp_bag_1.webp" alt="mp: пакет с биркой" data-caption="mp · пакет с биркой (mp_bag_1.png · 513×700)" /></div><div class="lib-meta"><div class="lib-name">mp: пакет с биркой</div><div class="lib-sub">mp_bag_1.png · 513×700</div></div></div>
+
+        <div class="lib-card" data-topic="sales" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/sales/sales_rocket_1.webp" alt="sales: ракета роста" data-caption="sales · ракета роста (sales_rocket_1.png · 637×695)" /></div><div class="lib-meta"><div class="lib-name">sales: ракета роста</div><div class="lib-sub">sales_rocket_1.png · 637×695</div></div></div>
+        <div class="lib-card" data-topic="construction" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/construction/construction_helmet_1.webp" alt="construction: строительная каска" data-caption="construction · строительная каска (construction_helmet_1.png · 700×510)" /></div><div class="lib-meta"><div class="lib-name">construction: каска</div><div class="lib-sub">construction_helmet_1.png · 700×510</div></div></div>
+        <div class="lib-card" data-topic="logistics" data-new="1"><span class="lib-new">NEW</span><div class="lib-stage"><img class="zoomable" src="library/objects/logistics/logistics_truck_1.webp" alt="logistics: грузовик доставки" data-caption="logistics · грузовик доставки (logistics_truck_1.png · 700×541)" /></div><div class="lib-meta"><div class="lib-name">logistics: грузовик</div><div class="lib-sub">logistics_truck_1.png · 700×541</div></div></div>
+      </div>
+
       <div class="sheet-card">
-        <img class="zoomable" src="covers/sheet_library_3d.webp" alt="Библиотека 3D-предметов" data-caption="Библиотека 3D-предметов (library/objects.json) — 9 объектов для 4 тем" />
+        <div class="sheet-head">
+          <span class="sheet-title">Сводный лист всей библиотеки (24 объекта)</span>
+          <span class="sheet-sub">9 базовых + 15 новых</span>
+        </div>
+        <img class="zoomable" src="covers/sheet_library_3d_all.webp" alt="Вся библиотека 3D-предметов (24 объекта)" data-caption="Вся библиотека 3D-предметов (24 объекта · 12 направлений)" />
       </div>
 
       <h3>Покрытие направлений из <code>data/dir_colors.json</code></h3>
@@ -860,14 +1021,14 @@
         </thead>
         <tbody>
           <tr>
-            <td><span class="pill pill-ok">Покрыто (4)</span></td>
-            <td><code>marketing</code>, <code>data</code>, <code>code</code>, <code>ai</code></td>
-            <td><code>marketing</code> (2 рупора), <code>data</code> (2 диаграммы + 1 стопка БД), <code>code</code> (2 ноутбука), <code>ai</code> (2 головы робота) — всего 9 файлов</td>
+            <td><span class="pill pill-ok">Покрыто (12 / 16)</span></td>
+            <td><code>marketing</code> (4), <code>data</code> (3), <code>code</code> (3), <code>ai</code> (3), <code>mp</code> (3), <code>psychology</code> (2), <code>design</code> (1), <code>pm</code> (1), <code>hr</code> (1), <code>sales</code> (1), <code>construction</code> (1), <code>logistics</code> (1)</td>
+            <td><strong>24 прозрачных PNG</strong> (9 базовых + 15 новых с вырезкой BiRefNet)</td>
           </tr>
           <tr>
-            <td><span class="pill pill-warn">Не покрыто (12)</span></td>
-            <td><code>design</code>, <code>finance</code>, <code>pm</code>, <code>psychology</code>, <code>hr</code>, <code>sales</code>, <code>construction</code>, <code>logistics</code>, <code>production</code>, <code>law</code>, <code>office</code>, <code>mp</code></td>
-            <td><strong>0 предметов</strong> — для масштабирования Уровня 1 на эти направления 3D-ассеты нужно догенерировать</td>
+            <td><span class="pill pill-warn">Осталось (4 / 16)</span></td>
+            <td><code>finance</code>, <code>office</code>, <code>production</code>, <code>law</code></td>
+            <td><strong>0 предметов</strong> — готовы к догенерации следующей партией после сброса 5-часовой квоты генерации</td>
           </tr>
         </tbody>
       </table>
@@ -994,6 +1155,20 @@
         if (e.key === 'Escape') close();
         if (e.key === 'ArrowLeft') show(idx - 1);
         if (e.key === 'ArrowRight') show(idx + 1);
+      });
+
+      const filters = Array.from(document.querySelectorAll('#lib-filters .lib-filter'));
+      const cards = Array.from(document.querySelectorAll('#lib-grid .lib-card'));
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filters.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          cards.forEach((c) => {
+            const match = f === 'all' || (f === 'new' ? c.dataset.new === '1' : c.dataset.topic === f);
+            c.classList.toggle('hidden', !match);
+          });
+        });
       });
     })();
   </script>
